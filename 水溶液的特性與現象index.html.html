@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>水溶液探險實驗室｜國小五年級自然互動闖關</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ebe0f7;
+      --tertiary: #0096cc;
+      --tertiary-container: #d9f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #9a3412;
+      --warning-container: #fef3c7;
+      --focus: var(--primary);
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Lab apparatus & chemistry tokens */
+      --litmus-red: #e24b5f;
+      --litmus-red-ink: #8f1d2c;
+      --litmus-blue: #3b82f6;
+      --litmus-blue-ink: #1e40af;
+      --cabbage-purple: #7e3af2;
+      --cabbage-acid: #e11d48;
+      --cabbage-base: #0d9488;
+      --cabbage-base-deep: #15803d;
+      --liquid-clear: #e0f2fe;
+      --liquid-vinegar: #fef3c7;
+      --liquid-soap: #f3e8ff;
+      --glass-stroke: #7a6882;
+      --copper-wire: #d97706;
+      --wire-pos: #dc2626;
+      --wire-neg: #2e1a28;
+      --battery-body: #7c52aa;
+      --battery-cap: #d96a00;
+      --led-on: #facc15;
+      --led-on-core: #fffbeb;
+      --led-off: #cbd5e1;
+      --qr-dark: #2e1a28;
+      --qr-light: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-body: 'Noto Sans TC', 'DM Sans', sans-serif;
+      --font-label: 'Noto Sans TC', 'DM Sans', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-led: 0 0 26px rgb(250 204 21 / 0.85);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em, .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .muted {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+
+    /* Sticker Cards & Panels */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card.shadow-sky { box-shadow: var(--shadow-sky); }
+    .card.shadow-grape { box-shadow: var(--shadow-grape); }
+
+    .well {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .station-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .station-panel.tone-pink { box-shadow: var(--shadow-pink); }
+    .station-panel.tone-sky { box-shadow: var(--shadow-sky); }
+
+    /* Pills: Buttons, Badges, Tags, Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-soft:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      transform: var(--pop-scale);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sky);
+    }
+    .btn-positive:hover:not(:disabled) { transform: var(--pop-scale); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge.grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge.positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge.warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .badge.neutral {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-lg);
+      font-size: var(--body-size);
+      transition: box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+      outline: none;
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-sm);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    /* Hero & HUD Layout */
+    .hero-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hud-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hud-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-pink);
+    }
+    .metric-pill.sky { box-shadow: var(--shadow-sky); }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      margin-top: var(--space-xs);
+    }
+    .metric-value.grape { color: var(--secondary); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Level Header */
+    .station-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .station-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Lab Grid Layouts */
+    .lab-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tube Rack & Solution Chips */
+    .tube-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .tube-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-md) var(--space-sm);
+      min-height: 88px;
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .tube-btn:hover {
+      transform: var(--lift);
+      box-shadow: var(--shadow-sky);
+      background: var(--surface-container-low);
+    }
+    .tube-btn.is-active {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .tube-btn.is-done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* Workbench Stage */
+    .bench-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .strip-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .strip-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .litmus-paper {
+      width: 46px;
+      height: 112px;
+      border-radius: var(--rounded-full);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .litmus-paper.red-base { background: var(--litmus-red); }
+    .litmus-paper.blue-base { background: var(--litmus-blue); }
+
+    .litmus-tip {
+      width: 100%;
+      height: 55%;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-long) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+      opacity: 0;
+    }
+    .litmus-tip.wet { opacity: 1; }
+    .litmus-tip.turn-red { background: var(--litmus-red); }
+    .litmus-tip.turn-blue { background: var(--litmus-blue); }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Feedback Banner */
+    .feedback-pill {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-weight: 500;
+    }
+    .feedback-pill.success {
+      background: var(--positive-container);
+      color: var(--positive);
+      box-shadow: var(--shadow-sky);
+    }
+    .feedback-pill.warn {
+      background: var(--warning-container);
+      color: var(--warning);
+      box-shadow: var(--shadow-pink);
+    }
+    .feedback-pill.error {
+      background: var(--error-container);
+      color: var(--error);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-sm);
+    }
+    table.lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    .lab-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .lab-table th:first-child { border-radius: var(--rounded-full) 0 0 var(--rounded-full); }
+    .lab-table th:last-child { border-radius: 0 var(--rounded-full) var(--rounded-full) 0; }
+    .lab-table td {
+      padding: var(--space-sm) var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+
+    /* Cabbage Prep & Color Law */
+    .step-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: var(--space-md);
+    }
+    .step-btn {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .step-btn:hover:not(:disabled) {
+      transform: var(--lift);
+      box-shadow: var(--shadow-grape);
+    }
+    .step-btn.done {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .step-btn.current {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .cabbage-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .swatch-card {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      text-align: center;
+    }
+    .swatch-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .swatch-dot.acid { background: var(--cabbage-acid); }
+    .swatch-dot.neutral { background: var(--cabbage-purple); }
+    .swatch-dot.base { background: var(--cabbage-base); }
+
+    /* Neutralization Beaker */
+    .neutral-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .beaker-svg-wrap {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: grid;
+      justify-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Circuit Lab */
+    .circuit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .circuit-canvas-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container-high);
+      padding: var(--space-xs);
+      border-radius: var(--rounded-full);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .seg-btn.active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .led-glow-ring {
+      transition: opacity var(--dur-short) var(--ease-out);
+      opacity: 0;
+    }
+    .led-glow-ring.lit {
+      opacity: 1;
+    }
+
+    /* Life Applications Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 2px solid transparent;
+      min-height: 48px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+    .quiz-option.correct {
+      background: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .quiz-option.wrong {
+      background: var(--error-container);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* QR Code Section */
+    .qr-section-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .qr-frame {
+      background: var(--qr-light);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      display: inline-grid;
+      justify-items: center;
+      gap: var(--space-sm);
+    }
+    .qr-svg-box {
+      width: 200px;
+      height: 200px;
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .hero-top,
+      .lab-split,
+      .neutral-lab,
+      .circuit-grid,
+      .qr-section-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-frame { justify-self: start; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-panel, .station-panel { padding: var(--space-lg); }
+      .hud-metrics, .cabbage-swatch-grid { grid-template-columns: 1fr; }
+      .strip-pair { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Gamified HUD -->
+    <header class="hero-panel">
+      <div class="nav-pills">
+        <span class="kicker">
+          <i data-lucide="flask-conical" width="18" height="18" aria-hidden="true"></i>
+          國小五年級自然科・單元3 水溶液
+        </span>
+        <div class="action-row">
+          <button type="button" class="btn btn-soft" id="sound-toggle-btn" onclick="toggleSound()">
+            <i data-lucide="volume-2" width="18" height="18" aria-hidden="true"></i>
+            <span id="sound-label">音效：開啟</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="reset-all-btn" onclick="handleGlobalReset(this)">
+            <i data-lucide="rotate-ccw" width="18" height="18" aria-hidden="true"></i>
+            重新挑戰
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-top">
+        <div style="display: grid; gap: var(--space-md);">
+          <h1 class="display">水溶液<em>探險</em>實驗室</h1>
+          <p class="muted">
+            物質溶解在水中會形成水溶液（溶質＋溶劑，溶解前後總重量不變）。準備好穿上實驗衣了嗎？依序完成三大實驗關卡，用石蕊試紙、紫色高麗菜汁與 LED 電路揭開水溶液的酸鹼性與導電祕密！
+          </p>
+          <div class="nav-links">
+            <a href="#level-1" class="btn btn-primary">關卡 1：石蕊試紙</a>
+            <a href="#level-2" class="btn btn-secondary">關卡 2：高麗菜指示劑</a>
+            <a href="#level-3" class="btn btn-soft">關卡 3：LED 導電實驗</a>
+            <a href="#quiz-zone" class="btn btn-soft">小博士認證</a>
+            <a href="#qr-share" class="btn btn-soft">
+              <i data-lucide="qr-code" width="18" height="18" aria-hidden="true"></i>
+              QR Code 分享
+            </a>
+          </div>
+        </div>
+
+        <aside class="hud-box" aria-label="實驗冒險進度">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <span class="badge" id="explorer-rank">見習小實驗家</span>
+            <span class="num" id="progress-pct-text" style="color: var(--secondary);">0% 完成</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div class="progress-fill" id="overall-progress-fill"></div>
+          </div>
+          <div class="hud-metrics">
+            <div class="metric-pill">
+              <div class="metric-label">實驗積分</div>
+              <div class="metric-value" id="xp-display">0 XP</div>
+            </div>
+            <div class="metric-pill sky">
+              <div class="metric-label">獲得徽章</div>
+              <div class="metric-value grape" id="badge-count-display">0 / 4</div>
+            </div>
+          </div>
+          <div class="badge-row" id="badge-rack">
+            <span class="badge neutral" id="badge-l1">石蕊神探</span>
+            <span class="badge neutral" id="badge-l2">花青素大師</span>
+            <span class="badge neutral" id="badge-l3">電路導電王</span>
+            <span class="badge neutral" id="badge-quiz">自然小博士</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- LEVEL 1: LITMUS PAPER -->
+    <section id="level-1" class="station-panel tone-pink" aria-labelledby="l1-heading">
+      <div class="station-head">
+        <div class="station-title-wrap">
+          <span class="kicker">關卡 1 ・ 活動 2-2 水溶液的酸鹼性</span>
+          <h2 id="l1-heading" class="section-title">用石蕊試紙分辨<em>酸鹼性</em></h2>
+          <p class="muted">
+            一種水溶液使用一支專用滴管，將水溶液分別滴在<strong>紅色石蕊試紙</strong>和<strong>藍色石蕊試紙</strong>上，觀察變色情形再分類！完成 7 種已知溶液與 1 支神秘未知液即可過關。
+          </p>
+        </div>
+        <span class="badge neutral" id="l1-status-badge">進度 0 / 8</span>
+      </div>
+
+      <div class="lab-split">
+        <!-- Sample Rack -->
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-xs);">
+            <h3 class="subhead">步驟 1：選擇平底試管與專用滴管</h3>
+            <span class="badge grape" id="active-dropper-badge">目前滴管：醋</span>
+          </div>
+          <div class="tube-grid" id="l1-tube-grid"></div>
+          <div class="feedback-pill" id="l1-rule-tip">
+            <i data-lucide="info" width="20" height="20" aria-hidden="true"></i>
+            <span>實驗小叮嚀：平底試管要先用純水洗過；石蕊試紙不可重複使用，且一種水溶液要用同一支滴管喔！</span>
+          </div>
+        </div>
+
+        <!-- Litmus Workbench -->
+        <div class="bench-stage">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead" id="l1-bench-title">步驟 2：滴入試紙並觀察變色</h3>
+            <button type="button" class="btn btn-soft" onclick="l1ResetStrips()">
+              <i data-lucide="sparkles" width="16" height="16" aria-hidden="true"></i>
+              換全新試紙
+            </button>
+          </div>
+
+          <div class="strip-pair">
+            <div class="strip-card">
+              <span class="badge neutral">紅色石蕊試紙</span>
+              <div class="litmus-paper red-base" aria-label="紅色石蕊試紙狀態">
+                <div class="litmus-tip" id="l1-red-tip"></div>
+              </div>
+              <span id="l1-red-result" style="font-weight: 700; font-size: 0.92rem; color: var(--on-surface-variant);">尚未滴入</span>
+              <button type="button" class="btn btn-primary" id="l1-drip-red-btn" onclick="l1Drip('red')">
+                <i data-lucide="droplets" width="18" height="18" aria-hidden="true"></i>
+                滴在紅試紙
+              </button>
+            </div>
+
+            <div class="strip-card">
+              <span class="badge grape">藍色石蕊試紙</span>
+              <div class="litmus-paper blue-base" aria-label="藍色石蕊試紙狀態">
+                <div class="litmus-tip" id="l1-blue-tip"></div>
+              </div>
+              <span id="l1-blue-result" style="font-weight: 700; font-size: 0.92rem; color: var(--on-surface-variant);">尚未滴入</span>
+              <button type="button" class="btn btn-secondary" id="l1-drip-blue-btn" onclick="l1Drip('blue')">
+                <i data-lucide="droplets" width="18" height="18" aria-hidden="true"></i>
+                滴在藍試紙
+              </button>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <div style="font-weight: 700;">步驟 3：根據兩張試紙的結果，判斷它是哪一類？</div>
+            <div class="action-row">
+              <button type="button" class="btn btn-soft" onclick="l1Classify('acid')" id="l1-btn-acid">酸性水溶液</button>
+              <button type="button" class="btn btn-soft" onclick="l1Classify('neutral')" id="l1-btn-neutral">中性水溶液</button>
+              <button type="button" class="btn btn-soft" onclick="l1Classify('base')" id="l1-btn-base">鹼性水溶液</button>
+            </div>
+          </div>
+
+          <div class="feedback-pill" id="l1-feedback" aria-live="polite">
+            <i data-lucide="flask-conical" width="20" height="20" aria-hidden="true"></i>
+            <span>請先分別滴在「紅色」與「藍色」石蕊試紙上，再選擇分類！</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level 1 Log Table & Q5 Challenge -->
+      <div class="lab-split">
+        <div class="table-wrap">
+          <table class="lab-table">
+            <thead>
+              <tr>
+                <th>水溶液名稱</th>
+                <th>紅試紙變化</th>
+                <th>藍試紙變化</th>
+                <th>酸鹼性質</th>
+              </tr>
+            </thead>
+            <tbody id="l1-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="card shadow-grape" style="display: grid; gap: var(--space-md);">
+          <span class="kicker">動腦想一想・課本關鍵提問</span>
+          <h3 class="subhead">只用「藍色石蕊試紙」可以確認水溶液是酸性、鹼性還是中性嗎？</h3>
+          <div class="action-row">
+            <button type="button" class="btn btn-soft" onclick="answerL1Think(true)">可以確認</button>
+            <button type="button" class="btn btn-primary" onclick="answerL1Think(false)">不可以確認</button>
+          </div>
+          <div class="feedback-pill" id="l1-think-feedback" aria-live="polite">
+            <i data-lucide="help-circle" width="20" height="20" aria-hidden="true"></i>
+            <span>提示：想想看，鹼性（小蘇打水）和中性（純水）滴在藍色石蕊試紙上會變色嗎？</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 2: PURPLE CABBAGE INDICATOR & NEUTRALIZATION -->
+    <section id="level-2" class="station-panel" aria-labelledby="l2-heading">
+      <div class="station-head">
+        <div class="station-title-wrap">
+          <span class="kicker">關卡 2 ・ 活動 2-3 &amp; 2-4 自製酸鹼指示劑與酸鹼中和</span>
+          <h2 id="l2-heading" class="section-title">調配<em>紫色高麗菜汁</em>與酸鹼中和</h2>
+          <p class="muted">
+            紫色高麗菜和蝶豆花含有水溶性的「花青素」，遇到不同酸鹼性的水溶液會呈現規律的顏色變化！先親手完成 3 步驟萃取指示劑，再探索變色規律與酸鹼中和。
+          </p>
+        </div>
+        <span class="badge neutral" id="l2-status-badge">待完成製作</span>
+      </div>
+
+      <!-- Step 2A: Prep -->
+      <div class="well" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <h3 class="subhead">任務 2-1：製作紫色高麗菜汁指示劑</h3>
+          <span class="badge grape" id="l2-prep-badge">步驟 0 / 3</span>
+        </div>
+        <div class="step-pills">
+          <button type="button" class="step-btn current" id="l2-prep-0" onclick="l2DoPrep(0)">
+            <span class="kicker">STEP 1</span>
+            <strong>把紫色高麗菜剝成小碎片</strong>
+            <span class="muted">增加菜葉與水的接觸面積，讓色素更快溶出。</span>
+          </button>
+          <button type="button" class="step-btn" id="l2-prep-1" onclick="l2DoPrep(1)" disabled>
+            <span class="kicker">STEP 2</span>
+            <strong>泡在熱的純水裡約 10 分鐘</strong>
+            <span class="muted">使用純水避免其他雜質影響顏色判斷。</span>
+          </button>
+          <button type="button" class="step-btn" id="l2-prep-2" onclick="l2DoPrep(2)" disabled>
+            <span class="kicker">STEP 3</span>
+            <strong>用濾網過濾出紫色汁液</strong>
+            <span class="muted">得到天然花青素酸鹼指示劑！</span>
+          </button>
+        </div>
+        <div class="feedback-pill" id="l2-prep-feedback" aria-live="polite">
+          <i data-lucide="sparkles" width="20" height="20" aria-hidden="true"></i>
+          <span>請依序點擊 STEP 1 → STEP 2 → STEP 3 完成紫色高麗菜汁製作！</span>
+        </div>
+      </div>
+
+      <!-- Step 2B: Color Law Exploration -->
+      <div class="lab-split">
+        <div class="well" style="display: grid; gap: var(--space-md);">
+          <h3 class="subhead">任務 2-2：滴入高麗菜汁觀察顏色規律</h3>
+          <p class="muted">點擊各支試管，滴入紫色高麗菜汁看看它變成什麼顏色！</p>
+          <div class="tube-grid" id="l2-tube-grid"></div>
+        </div>
+
+        <div class="bench-stage">
+          <h3 class="subhead">花青素變色規律整理</h3>
+          <div class="cabbage-swatch-grid">
+            <div class="swatch-card">
+              <div class="swatch-dot acid" aria-hidden="true"></div>
+              <strong>酸性水溶液</strong>
+              <span class="muted" id="l2-law-acid">偏紅色（尚未全測）</span>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-dot neutral" aria-hidden="true"></div>
+              <strong>中性水溶液</strong>
+              <span class="muted" id="l2-law-neutral">偏紫色（尚未全測）</span>
+            </div>
+            <div class="swatch-card">
+              <div class="swatch-dot base" aria-hidden="true"></div>
+              <strong>鹼性水溶液</strong>
+              <span class="muted" id="l2-law-base">偏藍綠色（尚未全測）</span>
+            </div>
+          </div>
+          <div class="feedback-pill" id="l2-test-feedback" aria-live="polite">
+            <i data-lucide="palette" width="20" height="20" aria-hidden="true"></i>
+            <span>完成指示劑製作後，點擊左側試管滴入高麗菜汁觀察顏色變化。</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2C: Neutralization Simulator -->
+      <div class="well" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <div style="display: grid; gap: var(--space-xs);">
+            <h3 class="subhead">任務 2-3：酸鹼中和體驗（讓混合液變回偏紫色）</h3>
+            <p class="muted">等量的酸鹼水溶液混合不一定剛好是中性！請依照試杯目前的顏色，滴入適當的水溶液，將顏色調回接近中性的「偏紫色」。</p>
+          </div>
+          <div class="segmented" role="group" aria-label="選擇中和挑戰題">
+            <button type="button" class="seg-btn active" id="neut-mode-acid" onclick="setNeutChallenge('acid')">挑戰 A：偏酸混合液</button>
+            <button type="button" class="seg-btn" id="neut-mode-base" onclick="setNeutChallenge('base')">挑戰 B：偏鹼混合液</button>
+          </div>
+        </div>
+
+        <div class="neutral-lab">
+          <div class="beaker-svg-wrap">
+            <svg width="180" height="175" viewBox="0 0 180 175" aria-hidden="true">
+              <!-- Liquid fill -->
+              <rect id="neut-liquid-rect" x="34" y="65" width="112" height="88" rx="14" fill="var(--cabbage-acid)" style="transition: fill 320ms ease, y 250ms ease, height 250ms ease;" />
+              <!-- Beaker outline -->
+              <path d="M26 24 L32 146 Q33 156 44 156 L136 156 Q147 156 148 146 L154 24" fill="none" stroke="var(--glass-stroke)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M22 24 L158 24" fill="none" stroke="var(--glass-stroke)" stroke-width="5" stroke-linecap="round" />
+              <!-- Measurement ticks -->
+              <line x1="42" y1="60" x2="58" y2="60" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" />
+              <line x1="42" y1="90" x2="54" y2="90" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" />
+              <line x1="42" y1="120" x2="58" y2="120" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" />
+            </svg>
+            <span class="badge" id="neut-ph-badge">目前狀態：偏紅色（酸性）</span>
+            <span class="num" id="neut-balance-readout" style="color: var(--on-surface-variant);">酸鹼平衡值：-4（偏酸）</span>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="font-weight: 700;">選擇要滴入燒杯的水溶液（每次 +1 滴管）：</div>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" onclick="dripNeutral('base')">
+                <i data-lucide="plus" width="18" height="18" aria-hidden="true"></i>
+                滴入小蘇打水（鹼性）
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="dripNeutral('acid')">
+                <i data-lucide="plus" width="18" height="18" aria-hidden="true"></i>
+                滴入檸檬酸水（酸性）
+              </button>
+              <button type="button" class="btn btn-soft" onclick="resetNeutBeaker()">
+                <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+                重設燒杯
+              </button>
+            </div>
+            <div class="feedback-pill" id="neut-feedback" aria-live="polite">
+              <i data-lucide="beaker" width="20" height="20" aria-hidden="true"></i>
+              <span>試試看！混合液現在偏紅（酸性），應該加入酸性還是鹼性水溶液才會變成偏紫色呢？</span>
+            </div>
+            <div>
+              <div style="font-size: var(--label-size); font-weight: 700; color: var(--on-surface-variant); margin-bottom: var(--space-xs);">生活中的酸鹼中和應用：</div>
+              <div class="card-grid">
+                <div class="card" style="padding: var(--space-md); box-shadow: var(--shadow-sky);">
+                  <strong>胃酸過多吃胃片</strong>
+                  <p class="muted" style="font-size: 0.9rem;">胃藥含鹼性物質，可中和過多的胃酸。</p>
+                </div>
+                <div class="card" style="padding: var(--space-md); box-shadow: var(--shadow-grape);">
+                  <strong>檸檬酸除熱水瓶水垢</strong>
+                  <p class="muted" style="font-size: 0.9rem;">用酸性的檸檬酸水溶解去除鹼性水垢。</p>
+                </div>
+                <div class="card" style="padding: var(--space-md); box-shadow: var(--shadow-pink);">
+                  <strong>鹼性牙膏刷牙</strong>
+                  <p class="muted" style="font-size: 0.9rem;">餐後刷牙中和口中酸性物質，保護牙齒。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL 3: CONDUCTIVITY & LED CIRCUIT -->
+    <section id="level-3" class="station-panel tone-sky" aria-labelledby="l3-heading">
+      <div class="station-head">
+        <div class="station-title-wrap">
+          <span class="kicker">關卡 3 ・ 活動 3 水溶液的導電性</span>
+          <h2 id="l3-heading" class="section-title">組裝 <em>LED 電路</em>檢測導電性</h2>
+          <p class="muted">
+            用 2 顆 1.5V 電池（3V）與發光二極體（LED）組成通路！注意 LED 長短腳接法與電線間距，檢測食鹽水、小蘇打水、醋、糖水與純水是否能讓 LED 發亮。
+          </p>
+        </div>
+        <span class="badge neutral" id="l3-status-badge">已測 0 / 5 核心樣本</span>
+      </div>
+
+      <div class="circuit-grid">
+        <!-- Interactive Circuit Diagram & Controls -->
+        <div class="circuit-canvas-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3 class="subhead">步驟 1：檢查電路組裝與探針狀態</h3>
+            <span class="badge" id="l3-probe-clean-badge">銅線探針：已洗淨擦乾</span>
+          </div>
+
+          <!-- Interactive SVG Circuit -->
+          <svg viewBox="0 0 540 310" width="100%" style="max-height: 310px;" aria-label="LED 水溶液導電性檢測電路圖">
+            <!-- Battery Holder (2 x 1.5V) -->
+            <rect x="30" y="55" width="115" height="72" rx="12" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2.5" />
+            <rect x="42" y="66" width="90" height="22" rx="6" fill="var(--battery-body)" />
+            <rect x="132" y="71" width="7" height="12" rx="2" fill="var(--battery-cap)" />
+            <rect x="42" y="95" width="90" height="22" rx="6" fill="var(--battery-body)" />
+            <rect x="132" y="100" width="7" height="12" rx="2" fill="var(--battery-cap)" />
+            <text x="54" y="81" fill="var(--on-primary)" font-size="11" font-weight="700">1.5V +</text>
+            <text x="54" y="110" fill="var(--on-primary)" font-size="11" font-weight="700">1.5V +</text>
+            <text x="38" y="45" fill="var(--on-surface)" font-size="13" font-weight="700">雙槽電池座 (3V)</text>
+
+            <!-- Positive Wire from Battery to Switch to LED -->
+            <path d="M145 91 L215 91" fill="none" stroke="var(--wire-pos)" stroke-width="4" stroke-linecap="round" />
+            <!-- Switch -->
+            <circle cx="215" cy="91" r="5" fill="var(--on-surface)" />
+            <circle cx="265" cy="91" r="5" fill="var(--on-surface)" />
+            <line id="svg-switch-arm" x1="215" y1="91" x2="258" y2="68" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" style="transition: all 180ms ease;" />
+            <text x="220" y="55" fill="var(--on-surface)" font-size="13" font-weight="700" id="svg-switch-text">開關：關</text>
+
+            <!-- Wire from Switch to LED Left Socket -->
+            <path d="M265 91 L335 91" fill="none" stroke="var(--wire-pos)" stroke-width="4" stroke-linecap="round" />
+
+            <!-- LED Glow & Dome -->
+            <circle id="svg-led-glow" cx="375" cy="70" r="42" fill="var(--led-on)" class="led-glow-ring" opacity="0.35" />
+            <path id="svg-led-dome" d="M353 84 L353 56 A22 22 0 0 1 397 56 L397 84 Z" fill="var(--led-off)" stroke="var(--on-surface)" stroke-width="2.5" />
+            <rect x="348" y="84" width="54" height="8" rx="4" fill="var(--on-surface-variant)" />
+            <!-- LED Legs (dynamic length based on polarity) -->
+            <line id="svg-led-leg-left" x1="364" y1="92" x2="364" y2="124" stroke="var(--glass-stroke)" stroke-width="4" stroke-linecap="round" />
+            <line id="svg-led-leg-right" x1="386" y1="92" x2="386" y2="114" stroke="var(--glass-stroke)" stroke-width="4" stroke-linecap="round" />
+            <text id="svg-led-polarity-label" x="338" y="30" fill="var(--on-surface)" font-size="13" font-weight="700">LED (長腳接正極 +)</text>
+
+            <!-- Wire from LED Right Leg down to Beaker Right Probe -->
+            <path d="M386 114 L430 114 L430 192" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Wire from Battery Negative to Beaker Left Probe -->
+            <path d="M30 106 L18 106 L18 220 L150 220 L150 165 L270 165 L270 192" fill="none" stroke="var(--wire-neg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Beaker -->
+            <rect id="svg-beaker-liquid" x="234" y="210" width="232" height="72" rx="12" fill="var(--liquid-clear)" />
+            <path d="M226 176 L232 276 Q233 288 246 288 L454 288 Q467 288 468 276 L474 176" fill="none" stroke="var(--glass-stroke)" stroke-width="4.5" stroke-linecap="round" />
+            <text id="svg-beaker-label" x="350" y="264" text-anchor="middle" fill="var(--on-surface)" font-size="15" font-weight="800">請選擇下方水溶液</text>
+
+            <!-- Exposed Copper Probes -->
+            <line id="svg-probe-left" x1="270" y1="192" x2="270" y2="246" stroke="var(--copper-wire)" stroke-width="5" stroke-linecap="round" />
+            <line id="svg-probe-right" x1="430" y1="192" x2="430" y2="246" stroke="var(--copper-wire)" stroke-width="5" stroke-linecap="round" />
+            <text x="270" y="170" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="700">裸露銅線</text>
+            <text x="430" y="170" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-weight="700">裸露銅線</text>
+          </svg>
+
+          <!-- Circuit Assembly Controls -->
+          <div style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span style="font-weight: 700;">1. LED 接腳方向：</span>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" id="pol-btn-correct" onclick="setCircuitPolarity(true)">長腳接正極、短腳接負極</button>
+                <button type="button" class="seg-btn" id="pol-btn-wrong" onclick="setCircuitPolarity(false)">長腳接負極（反接）</button>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span style="font-weight: 700;">2. 水中銅線擺放：</span>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" id="wire-btn-apart" onclick="setWireTouching(false)">兩線分開不碰觸</button>
+                <button type="button" class="seg-btn" id="wire-btn-touch" onclick="setWireTouching(true)">兩線互相碰觸</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="l3-switch-btn" onclick="toggleCircuitSwitch()">
+              <i data-lucide="zap" width="18" height="18" aria-hidden="true"></i>
+              按下電池盒開關（測試通路）
+            </button>
+            <button type="button" class="btn btn-positive" id="l3-rinse-btn" onclick="rinseProbes()">
+              <i data-lucide="droplets" width="18" height="18" aria-hidden="true"></i>
+              純水沖洗並擦乾銅線
+            </button>
+          </div>
+        </div>
+
+        <!-- Solution Picker & Conductivity Log -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="well" style="display: grid; gap: var(--space-md);">
+            <h3 class="subhead">步驟 2：選擇要檢測導電性的水溶液</h3>
+            <div class="tube-grid" id="l3-solution-grid"></div>
+            <div class="feedback-pill" id="l3-feedback" aria-live="polite">
+              <i data-lucide="zap" width="20" height="20" aria-hidden="true"></i>
+              <span>先選擇一個水溶液放入燒杯，再按下「電池盒開關」觀察 LED 是否發亮！</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="lab-table">
+              <thead>
+                <tr>
+                  <th>水溶液</th>
+                  <th>性質分類</th>
+                  <th>LED 發亮情形</th>
+                  <th>導電結果</th>
+                </tr>
+              </thead>
+              <tbody id="l3-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL QUIZ & CERTIFICATE -->
+    <section id="quiz-zone" class="station-panel tone-pink" aria-labelledby="quiz-heading">
+      <div class="station-head">
+        <div class="station-title-wrap">
+          <span class="kicker">終極認證 ・ 水溶液總複習</span>
+          <h2 id="quiz-heading" class="section-title">自然<em>小博士</em>挑戰測驗</h2>
+          <p class="muted">答對全部 5 題課本核心觀念題，解鎖「自然小博士」榮譽徽章，並可匯出你的實驗紀錄表！</p>
+        </div>
+        <div class="action-row">
+          <span class="badge grape" id="quiz-score-badge">已答對 0 / 5</span>
+          <button type="button" class="btn btn-soft" onclick="exportLabReport()">
+            <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+            匯出實驗紀錄 (.txt)
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+      <div class="feedback-pill" id="export-feedback" aria-live="polite" style="display: none;"></div>
+    </section>
+
+    <!-- QR CODE SHARE SECTION -->
+    <section id="qr-share" class="station-panel" aria-labelledby="qr-heading">
+      <div class="station-title-wrap">
+        <span class="kicker">課堂分享 ・ 掃描立即開啟</span>
+        <h2 id="qr-heading" class="section-title">專屬 <em>QR Code</em> 分享區</h2>
+        <p class="muted">老師可將網頁網址貼上產生專屬 QR Code，讓全班同學使用平板掃描即可進入「水溶液探險實驗室」進行互動實驗！</p>
+      </div>
+
+      <div class="qr-section-grid">
+        <div class="qr-frame">
+          <div id="qr-svg-container" class="qr-svg-box" role="img" aria-label="本學習網站的 QR Code"></div>
+          <span class="badge neutral" id="qr-version-badge">QR Code 編碼完成</span>
+        </div>
+
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="input-group">
+            <label for="qr-url-input" class="input-label">分享網址（輸入或貼上後將即時更新左側 QR Code）</label>
+            <input type="text" id="qr-url-input" class="pill-input" oninput="updateQrFromInput(this.value)">
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" onclick="downloadQrPng()">
+              <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+              下載 QR Code 圖卡 (PNG)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="copyShareUrl()">
+              <i data-lucide="copy" width="18" height="18" aria-hidden="true"></i>
+              複製分享網址
+            </button>
+          </div>
+
+          <div class="feedback-pill" id="qr-feedback" aria-live="polite">
+            <i data-lucide="qr-code" width="20" height="20" aria-hidden="true"></i>
+            <span>目前 QR Code 對應網址已就緒，可直接使用手機或平板相機掃描。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      國小五年級自然科學「單元 3：水溶液」互動學習網站・包含石蕊試紙酸鹼檢測、自製紫色高麗菜指示劑與酸鹼中和、LED 電路導電性實驗與 QR Code 分享工具。
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       1. DATA & CURRICULUM GROUNDING (Taiwan Grade 5 Science Unit 3)
+       ============================================================ */
+    const L1_SOLUTIONS = [
+      { id: `vinegar`, name: `醋`, type: `acid`, redChange: `不變色`, blueChange: `變紅色`, colorToken: `--liquid-vinegar` },
+      { id: `citric`, name: `檸檬酸水`, type: `acid`, redChange: `不變色`, blueChange: `變紅色`, colorToken: `--liquid-clear` },
+      { id: `pure`, name: `純水`, type: `neutral`, redChange: `不變色`, blueChange: `不變色`, colorToken: `--liquid-clear` },
+      { id: `salt`, name: `食鹽水`, type: `neutral`, redChange: `不變色`, blueChange: `不變色`, colorToken: `--liquid-clear` },
+      { id: `sugar`, name: `糖水`, type: `neutral`, redChange: `不變色`, blueChange: `不變色`, colorToken: `--liquid-clear` },
+      { id: `soda`, name: `小蘇打水`, type: `base`, redChange: `變藍色`, blueChange: `不變色`, colorToken: `--liquid-clear` },
+      { id: `soap`, name: `肥皂水`, type: `base`, redChange: `變藍色`, blueChange: `不變色`, colorToken: `--liquid-soap` },
+      { id: `mystery`, name: `未知液 X`, type: `base`, redChange: `變藍色`, blueChange: `不變色`, colorToken: `--liquid-clear`, isMystery: true }
+    ];
+
+    const L2_SOLUTIONS = [
+      { id: `vinegar`, name: `醋`, type: `acid`, colorDesc: `偏紅色`, colorVar: `--cabbage-acid` },
+      { id: `citric`, name: `檸檬酸水`, type: `acid`, colorDesc: `偏紅色`, colorVar: `--cabbage-acid` },
+      { id: `pure`, name: `純水`, type: `neutral`, colorDesc: `偏紫色`, colorVar: `--cabbage-purple` },
+      { id: `salt`, name: `食鹽水`, type: `neutral`, colorDesc: `偏紫色`, colorVar: `--cabbage-purple` },
+      { id: `sugar`, name: `糖水`, type: `neutral`, colorDesc: `偏紫色`, colorVar: `--cabbage-purple` },
+      { id: `soda`, name: `小蘇打水`, type: `base`, colorDesc: `偏藍綠色`, colorVar: `--cabbage-base` },
+      { id: `soap`, name: `肥皂水`, type: `base`, colorDesc: `偏綠色`, colorVar: `--cabbage-base-deep` }
+    ];
+
+    const L3_SOLUTIONS = [
+      { id: `salt`, name: `食鹽水`, kind: `中性`, conductive: true, core: true, colorToken: `--liquid-clear`, note: `LED 明顯發亮（易導電）` },
+      { id: `soda`, name: `小蘇打水`, kind: `鹼性`, conductive: true, core: true, colorToken: `--liquid-clear`, note: `LED 明顯發亮（易導電）` },
+      { id: `vinegar`, name: `醋`, kind: `酸性`, conductive: true, core: true, colorToken: `--liquid-vinegar`, note: `LED 發亮（會導電）` },
+      { id: `sugar`, name: `糖水`, kind: `中性`, conductive: false, core: true, colorToken: `--liquid-clear`, note: `LED 不會亮（不會導電）` },
+      { id: `pure`, name: `純水`, kind: `中性`, conductive: false, core: true, colorToken: `--liquid-clear`, note: `LED 不會亮（不會導電）` },
+      { id: `citric`, name: `檸檬酸水`, kind: `酸性`, conductive: true, core: false, colorToken: `--liquid-clear`, note: `LED 發亮（會導電）` },
+      { id: `soap`, name: `肥皂水`, kind: `鹼性`, conductive: true, core: false, colorToken: `--liquid-soap`, note: `LED 發亮（會導電）` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. 如果只使用「藍色石蕊試紙」來檢測水溶液，為什麼無法確認它是酸性、鹼性還是中性？`,
+        options: [
+          `因為藍色石蕊試紙遇到酸性也不會變色`,
+          `因為鹼性和中性水溶液滴在藍色試紙上都不會變色，無法區分`,
+          `因為石蕊試紙只能測食鹽水`
+        ],
+        answer: 1,
+        explain: `只用藍色石蕊試紙時，只有酸性會變紅，鹼性和中性都不會變色，所以必須「紅、藍兩種石蕊試紙」都測才能判斷！`
+      },
+      {
+        q: `2. 將自製的「紫色高麗菜汁」分別滴入檸檬酸水和肥皂水中，會出現什麼顏色變化？`,
+        options: [
+          `檸檬酸水偏紅、肥皂水偏藍綠`,
+          `檸檬酸水偏藍綠、肥皂水偏紅`,
+          `兩杯都保持紫色不變`
+        ],
+        answer: 0,
+        explain: `紫色高麗菜含有花青素，遇酸性（檸檬酸水、醋）偏紅色，遇中性偏紫色，遇鹼性（肥皂水、小蘇打水）偏藍綠色或綠色。`
+      },
+      {
+        q: `3. 將等量的酸性水溶液與鹼性水溶液混合後，結果一定剛好是中性嗎？`,
+        options: [
+          `一定會剛好變成中性`,
+          `不一定，可能是酸性、鹼性或接近中性`,
+          `一定會變成鹼性`
+        ],
+        answer: 1,
+        explain: `未進行定量滴定時，等量酸鹼混合後未必剛好中性，可用酸鹼指示劑確認後再滴入酸或鹼調整接近中性。`
+      },
+      {
+        q: `4. 組裝發光二極體（LED）電路檢測水溶液導電性時，LED 的接腳要如何連接？`,
+        options: [
+          `長腳端與短腳端可以隨意接`,
+          `長腳端接電池負極、短腳端接電池正極`,
+          `長腳端接電池正極出來的電線、短腳端接電池負極出來的電線`
+        ],
+        answer: 2,
+        explain: `LED 具有單向導電性，長腳（正極）必須接電池正極出來的電線，短腳（負極）接電池負極出來的電線才會發亮！`
+      },
+      {
+        q: `5. 下列哪一組水溶液放在 LED 導電電路中，都「不會」使 LED 發亮？`,
+        options: [
+          `食鹽水、小蘇打水`,
+          `純水、糖水`,
+          `醋、食鹽水`
+        ],
+        answer: 1,
+        explain: `食鹽水、小蘇打水與醋都容易導電使 LED 發亮；純水與糖水則是不容易導電的水溶液，LED 不會亮。`
+      }
+    ];
+
+    /* ============================================================
+       2. APPLICATION STATE & PERSISTENCE
+       ============================================================ */
+    let appState = {
+      soundEnabled: true,
+      xp: 0,
+      l1SelectedId: `vinegar`,
+      l1RedTested: false,
+      l1BlueTested: false,
+      l1Completed: {},
+      l1ThinkAnswered: false,
+      l2PrepStep: 0,
+      l2Tested: {},
+      l2NeutMode: `acid`,
+      l2NeutLevel: -4,
+      l2NeutClears: { acid: false, base: false },
+      l3PolarityOk: true,
+      l3WiresTouching: false,
+      l3SwitchOn: false,
+      l3ProbeDirty: false,
+      l3SelectedId: `salt`,
+      l3Tested: {},
+      quizAnswers: {},
+      qrUrl: ``
+    };
+
+    function getDefaultShareUrl() {
+      if (window.location && window.location.protocol && (window.location.protocol === `http:` || window.location.protocol === `https:`)) {
+        return window.location.href;
+      }
+      return `https://example.com/grade5-water-solutions-lab`;
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+      if (!appState.qrUrl) {
+        appState.qrUrl = getDefaultShareUrl();
+      }
+    }
+
+    /* ============================================================
+       3. AUDIO SYNTHESIS (Web Audio API - zero external files)
+       ============================================================ */
+    let audioCtx = null;
+
+    function playTone(freq, duration, type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === `suspended`) {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type || `sine`;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {
+        // Audio optional
+      }
+    }
+
+    function playSuccessChime() {
+      playTone(523.25, 0.12, `triangle`);
+      setTimeout(function () { playTone(659.25, 0.14, `triangle`); }, 80);
+      setTimeout(function () { playTone(783.99, 0.22, `triangle`); }, 160);
+    }
+
+    function playPopSound() {
+      playTone(440, 0.08, `sine`);
+    }
+
+    function playErrorBuzz() {
+      playTone(220, 0.18, `sawtooth`);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      updateSoundButton();
+      if (appState.soundEnabled) playPopSound();
+      saveState();
+    }
+
+    function updateSoundButton() {
+      const lbl = document.getElementById(`sound-label`);
+      if (lbl) lbl.textContent = appState.soundEnabled ? `音效：開啟` : `音效：靜音`;
+    }
+
+    /* ============================================================
+       4. HUD & BADGE PROGRESS
+       ============================================================ */
+    function isL1Complete() {
+      return Object.keys(appState.l1Completed).length >= L1_SOLUTIONS.length;
+    }
+
+    function isL2Complete() {
+      const testedCount = Object.keys(appState.l2Tested).length;
+      return appState.l2PrepStep >= 3 && testedCount >= L2_SOLUTIONS.length && appState.l2NeutClears.acid && appState.l2NeutClears.base;
+    }
+
+    function isL3Complete() {
+      const coreIds = L3_SOLUTIONS.filter(function (s) { return s.core; }).map(function (s) { return s.id; });
+      return coreIds.every(function (id) { return Boolean(appState.l3Tested[id]); });
+    }
+
+    function getQuizCorrectCount() {
+      let c = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].answer) c++;
+      }
+      return c;
+    }
+
+    function isQuizComplete() {
+      return getQuizCorrectCount() === QUIZ_QUESTIONS.length;
+    }
+
+    function updateHud() {
+      const l1Done = Object.keys(appState.l1Completed).length;
+      const l2Done = (appState.l2PrepStep >= 3 ? 1 : 0) + (Object.keys(appState.l2Tested).length >= L2_SOLUTIONS.length ? 1 : 0) + (appState.l2NeutClears.acid ? 1 : 0) + (appState.l2NeutClears.base ? 1 : 0);
+      const l3CoreDone = L3_SOLUTIONS.filter(function (s) { return s.core && appState.l3Tested[s.id]; }).length;
+      const quizDone = getQuizCorrectCount();
+
+      const totalUnits = L1_SOLUTIONS.length + 4 + 5 + QUIZ_QUESTIONS.length;
+      const earnedUnits = l1Done + l2Done + l3CoreDone + quizDone;
+      const pct = Math.min(100, Math.round((earnedUnits / totalUnits) * 100));
+
+      const xpEl = document.getElementById(`xp-display`);
+      if (xpEl) xpEl.textContent = `${appState.xp} XP`;
+
+      const pctEl = document.getElementById(`progress-pct-text`);
+      if (pctEl) pctEl.textContent = `${pct}% 完成`;
+
+      const fillEl = document.getElementById(`overall-progress-fill`);
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      const barEl = document.getElementById(`overall-progress-bar`);
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(pct));
+
+      const badges = [
+        { id: `badge-l1`, done: isL1Complete(), label: `石蕊神探` },
+        { id: `badge-l2`, done: isL2Complete(), label: `花青素大師` },
+        { id: `badge-l3`, done: isL3Complete(), label: `電路導電王` },
+        { id: `badge-quiz`, done: isQuizComplete(), label: `自然小博士` }
+      ];
+
+      let badgeCount = 0;
+      badges.forEach(function (b) {
+        if (b.done) badgeCount++;
+        const el = document.getElementById(b.id);
+        if (el) {
+          el.className = b.done ? `badge positive` : `badge neutral`;
+          el.textContent = b.done ? `${b.label} ✓` : b.label;
+        }
+      });
+
+      const bcEl = document.getElementById(`badge-count-display`);
+      if (bcEl) bcEl.textContent = `${badgeCount} / 4`;
+
+      const rankEl = document.getElementById(`explorer-rank`);
+      if (rankEl) {
+        if (badgeCount === 4) {
+          rankEl.textContent = `榮譽職稱：水溶液特級研究員`;
+          rankEl.className = `badge positive`;
+        } else if (badgeCount >= 2) {
+          rankEl.textContent = `進階實驗員`;
+          rankEl.className = `badge grape`;
+        } else {
+          rankEl.textContent = `見習小實驗家`;
+          rankEl.className = `badge`;
+        }
+      }
+    }
+
+    function handleGlobalReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重新挑戰`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重新挑戰`;
+
+      const keepUrl = appState.qrUrl;
+      appState = {
+        soundEnabled: appState.soundEnabled,
+        xp: 0,
+        l1SelectedId: `vinegar`,
+        l1RedTested: false,
+        l1BlueTested: false,
+        l1Completed: {},
+        l1ThinkAnswered: false,
+        l2PrepStep: 0,
+        l2Tested: {},
+        l2NeutMode: `acid`,
+        l2NeutLevel: -4,
+        l2NeutClears: { acid: false, base: false },
+        l3PolarityOk: true,
+        l3WiresTouching: false,
+        l3SwitchOn: false,
+        l3ProbeDirty: false,
+        l3SelectedId: `salt`,
+        l3Tested: {},
+        quizAnswers: {},
+        qrUrl: keepUrl
+      };
+      renderAll();
+      saveState();
+      playPopSound();
+    }
+
+    /* ============================================================
+       5. LEVEL 1: LITMUS PAPER LAB
+       ============================================================ */
+    function getL1Solution(id) {
+      return L1_SOLUTIONS.find(function (s) { return s.id === id; }) || L1_SOLUTIONS[0];
+    }
+
+    function renderL1() {
+      const grid = document.getElementById(`l1-tube-grid`);
+      if (grid) {
+        grid.innerHTML = L1_SOLUTIONS.map(function (sol) {
+          const active = appState.l1SelectedId === sol.id ? `is-active` : ``;
+          const done = appState.l1Completed[sol.id] ? `is-done` : ``;
+          const mark = appState.l1Completed[sol.id] ? `✓` : (sol.isMystery ? `?` : ``);
+          return `<button type="button" class="tube-btn ${active} ${done}" onclick="l1SelectSolution('${sol.id}')">
+            <svg width="26" height="44" viewBox="0 0 26 44" aria-hidden="true">
+              <rect x="6" y="16" width="14" height="24" rx="5" fill="var(${sol.colorToken})" />
+              <path d="M5 6 L5 36 Q5 41 13 41 Q21 41 21 36 L21 6" fill="none" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="3" y1="6" x2="23" y2="6" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>${sol.name} ${mark}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const current = getL1Solution(appState.l1SelectedId);
+      const dropperBadge = document.getElementById(`active-dropper-badge`);
+      if (dropperBadge) dropperBadge.textContent = `目前專用滴管：${current.name}`;
+
+      const benchTitle = document.getElementById(`l1-bench-title`);
+      if (benchTitle) benchTitle.textContent = `步驟 2：測試「${current.name}」的酸鹼性`;
+
+      const redTip = document.getElementById(`l1-red-tip`);
+      const redRes = document.getElementById(`l1-red-result`);
+      if (redTip && redRes) {
+        redTip.className = `litmus-tip`;
+        if (appState.l1RedTested) {
+          redTip.classList.add(`wet`);
+          if (current.type === `base`) {
+            redTip.classList.add(`turn-blue`);
+            redRes.textContent = `變藍色！`;
+            redRes.style.color = `var(--litmus-blue-ink)`;
+          } else {
+            redTip.classList.add(`turn-red`);
+            redRes.textContent = `維持紅色（不變色）`;
+            redRes.style.color = `var(--litmus-red-ink)`;
+          }
+        } else {
+          redRes.textContent = `尚未滴入`;
+          redRes.style.color = `var(--on-surface-variant)`;
+        }
+      }
+
+      const blueTip = document.getElementById(`l1-blue-tip`);
+      const blueRes = document.getElementById(`l1-blue-result`);
+      if (blueTip && blueRes) {
+        blueTip.className = `litmus-tip`;
+        if (appState.l1BlueTested) {
+          blueTip.classList.add(`wet`);
+          if (current.type === `acid`) {
+            blueTip.classList.add(`turn-red`);
+            blueRes.textContent = `變紅色！`;
+            blueRes.style.color = `var(--litmus-red-ink)`;
+          } else {
+            blueTip.classList.add(`turn-blue`);
+            blueRes.textContent = `維持藍色（不變色）`;
+            blueRes.style.color = `var(--litmus-blue-ink)`;
+          }
+        } else {
+          blueRes.textContent = `尚未滴入`;
+          blueRes.style.color = `var(--on-surface-variant)`;
+        }
+      }
+
+      // Table update
+      const tbody = document.getElementById(`l1-table-body`);
+      if (tbody) {
+        const typeNames = { acid: `酸性`, neutral: `中性`, base: `鹼性` };
+        tbody.innerHTML = L1_SOLUTIONS.map(function (sol) {
+          const tested = Boolean(appState.l1Completed[sol.id]);
+          if (!tested) {
+            return `<tr>
+              <td><strong>${sol.name}</strong></td>
+              <td class="muted">待檢測</td>
+              <td class="muted">待檢測</td>
+              <td><span class="badge neutral">未分類</span></td>
+            </tr>`;
+          }
+          const badgeClass = sol.type === `acid` ? `` : (sol.type === `base` ? `grape` : `positive`);
+          return `<tr>
+            <td><strong>${sol.name}</strong></td>
+            <td>${sol.redChange}</td>
+            <td>${sol.blueChange}</td>
+            <td><span class="badge ${badgeClass}">${typeNames[sol.type]}</span></td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const doneCount = Object.keys(appState.l1Completed).length;
+      const statusBadge = document.getElementById(`l1-status-badge`);
+      if (statusBadge) {
+        statusBadge.textContent = doneCount >= L1_SOLUTIONS.length ? `關卡 1 完成 ✓` : `進度 ${doneCount} / ${L1_SOLUTIONS.length}`;
+        statusBadge.className = doneCount >= L1_SOLUTIONS.length ? `badge positive` : `badge neutral`;
+      }
+    }
+
+    function setL1Feedback(text, tone) {
+      const el = document.getElementById(`l1-feedback`);
+      if (!el) return;
+      el.className = `feedback-pill ${tone || ``}`;
+      el.innerHTML = `<i data-lucide="flask-conical" width="20" height="20" aria-hidden="true"></i><span>${text}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function l1SelectSolution(id) {
+      appState.l1SelectedId = id;
+      appState.l1RedTested = false;
+      appState.l1BlueTested = false;
+      const sol = getL1Solution(id);
+      setL1Feedback(`已換取「${sol.name}」的專用滴管與全新石蕊試紙，請分別滴在紅、藍試紙上！`, ``);
+      playPopSound();
+      renderL1();
+      saveState();
+    }
+
+    function l1Drip(color) {
+      if (color === `red`) {
+        if (appState.l1RedTested) {
+          setL1Feedback(`這張紅色石蕊試紙已經使用過囉！課本提醒：石蕊試紙不可重複使用。`, `warn`);
+          playErrorBuzz();
+          return;
+        }
+        appState.l1RedTested = true;
+      } else {
+        if (appState.l1BlueTested) {
+          setL1Feedback(`這張藍色石蕊試紙已經使用過囉！課本提醒：石蕊試紙不可重複使用。`, `warn`);
+          playErrorBuzz();
+          return;
+        }
+        appState.l1BlueTested = true;
+      }
+      playPopSound();
+      if (appState.l1RedTested && appState.l1BlueTested) {
+        setL1Feedback(`兩張試紙都觀察完成！請在步驟 3 選擇它的酸鹼分類。`, `success`);
+      } else {
+        setL1Feedback(`已滴入第一張試紙，請再滴另一張石蕊試紙才能完整確認酸鹼性！`, ``);
+      }
+      renderL1();
+      saveState();
+    }
+
+    function l1ResetStrips() {
+      appState.l1RedTested = false;
+      appState.l1BlueTested = false;
+      setL1Feedback(`已更換全新的紅色與藍色石蕊試紙！`, ``);
+      playPopSound();
+      renderL1();
+      saveState();
+    }
+
+    function l1Classify(guess) {
+      if (!appState.l1RedTested || !appState.l1BlueTested) {
+        setL1Feedback(`還不能分類！必須同時滴在「紅色」和「藍色」兩種石蕊試紙上觀察後再判定。`, `warn`);
+        playErrorBuzz();
+        return;
+      }
+      const sol = getL1Solution(appState.l1SelectedId);
+      const labels = { acid: `酸性`, neutral: `中性`, base: `鹼性` };
+      if (guess === sol.type) {
+        const firstTime = !appState.l1Completed[sol.id];
+        appState.l1Completed[sol.id] = true;
+        if (firstTime) appState.xp += sol.isMystery ? 30 : 15;
+        playSuccessChime();
+        setL1Feedback(`答對了！「${sol.name}」是${labels[sol.type]}水溶液（紅試紙${sol.redChange}，藍試紙${sol.blueChange}）。${firstTime ? `獲得實驗積分！` : ``}`, `success`);
+        renderL1();
+        updateHud();
+        saveState();
+      } else {
+        playErrorBuzz();
+        setL1Feedback(`再看一次試紙顏色變化喔：紅試紙${sol.redChange}、藍試紙${sol.blueChange}，想想看屬於哪一類？`, `error`);
+      }
+    }
+
+    function answerL1Think(isCan) {
+      const fb = document.getElementById(`l1-think-feedback`);
+      if (!fb) return;
+      if (!isCan) {
+        if (!appState.l1ThinkAnswered) {
+          appState.l1ThinkAnswered = true;
+          appState.xp += 20;
+          updateHud();
+          saveState();
+        }
+        fb.className = `feedback-pill success`;
+        fb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>完全正確！如果只用藍色石蕊試紙，鹼性和中性水溶液都不會變色，就無法分辨是鹼性還是中性了。</span>`;
+        playSuccessChime();
+      } else {
+        fb.className = `feedback-pill error`;
+        fb.innerHTML = `<i data-lucide="alert-circle" width="20" height="20" aria-hidden="true"></i><span>再想想看：純水（中性）和小蘇打水（鹼性）滴在藍色石蕊試紙上都不會變色，只用一張分得出來嗎？</span>`;
+        playErrorBuzz();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    /* ============================================================
+       6. LEVEL 2: PURPLE CABBAGE INDICATOR & NEUTRALIZATION
+       ============================================================ */
+    function renderL2() {
+      // Prep steps
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`l2-prep-${i}`);
+        if (!btn) continue;
+        btn.className = `step-btn`;
+        if (i < appState.l2PrepStep) {
+          btn.classList.add(`done`);
+          btn.disabled = true;
+        } else if (i === appState.l2PrepStep) {
+          btn.classList.add(`current`);
+          btn.disabled = false;
+        } else {
+          btn.disabled = true;
+        }
+      }
+
+      const prepBadge = document.getElementById(`l2-prep-badge`);
+      if (prepBadge) {
+        prepBadge.textContent = appState.l2PrepStep >= 3 ? `紫色高麗菜汁完成 ✓` : `步驟 ${appState.l2PrepStep} / 3`;
+        prepBadge.className = appState.l2PrepStep >= 3 ? `badge positive` : `badge grape`;
+      }
+
+      const prepFb = document.getElementById(`l2-prep-feedback`);
+      if (prepFb && appState.l2PrepStep >= 3) {
+        prepFb.className = `feedback-pill success`;
+        prepFb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>紫色高麗菜汁指示劑製作完成！快到下方試管滴入測試吧。</span>`;
+      }
+
+      // Tube grid
+      const grid = document.getElementById(`l2-tube-grid`);
+      if (grid) {
+        grid.innerHTML = L2_SOLUTIONS.map(function (sol) {
+          const tested = Boolean(appState.l2Tested[sol.id]);
+          const liquidFill = tested ? `var(${sol.colorVar})` : `var(--liquid-clear)`;
+          return `<button type="button" class="tube-btn ${tested ? `is-done` : ``}" onclick="l2TestSolution('${sol.id}')">
+            <svg width="28" height="46" viewBox="0 0 28 46" aria-hidden="true">
+              <rect x="6" y="16" width="16" height="26" rx="5" fill="${liquidFill}" style="transition: fill 250ms ease;" />
+              <path d="M5 6 L5 38 Q5 43 14 43 Q23 43 23 38 L23 6" fill="none" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="3" y1="6" x2="25" y2="6" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>${sol.name}</span>
+            <span style="font-size: 0.78rem;">${tested ? sol.colorDesc : `點擊滴入`}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      // Update law summaries
+      const acidDone = L2_SOLUTIONS.filter(function (s) { return s.type === `acid` && appState.l2Tested[s.id]; }).length;
+      const neutDone = L2_SOLUTIONS.filter(function (s) { return s.type === `neutral` && appState.l2Tested[s.id]; }).length;
+      const baseDone = L2_SOLUTIONS.filter(function (s) { return s.type === `base` && appState.l2Tested[s.id]; }).length;
+
+      const la = document.getElementById(`l2-law-acid`);
+      if (la) la.textContent = acidDone === 2 ? `呈現偏紅色（醋、檸檬酸水）✓` : `偏紅色（已測 ${acidDone} / 2）`;
+      const ln = document.getElementById(`l2-law-neutral`);
+      if (ln) ln.textContent = neutDone === 3 ? `呈現偏紫色（純水、食鹽水、糖水）✓` : `偏紫色（已測 ${neutDone} / 3）`;
+      const lb = document.getElementById(`l2-law-base`);
+      if (lb) lb.textContent = baseDone === 2 ? `呈現偏藍綠色（小蘇打水、肥皂水）✓` : `偏藍綠色（已測 ${baseDone} / 2）`;
+
+      // Neutralization rendering
+      renderNeutralization();
+
+      const statusBadge = document.getElementById(`l2-status-badge`);
+      if (statusBadge) {
+        if (isL2Complete()) {
+          statusBadge.textContent = `關卡 2 完成 ✓`;
+          statusBadge.className = `badge positive`;
+        } else {
+          const testedTotal = Object.keys(appState.l2Tested).length;
+          statusBadge.textContent = `已測 ${testedTotal} / 7 樣本`;
+          statusBadge.className = `badge neutral`;
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function l2DoPrep(stepIndex) {
+      if (stepIndex !== appState.l2PrepStep) return;
+      appState.l2PrepStep++;
+      if (appState.l2PrepStep === 3) {
+        appState.xp += 20;
+        playSuccessChime();
+      } else {
+        playPopSound();
+      }
+      renderL2();
+      updateHud();
+      saveState();
+    }
+
+    function l2TestSolution(id) {
+      const fb = document.getElementById(`l2-test-feedback`);
+      if (appState.l2PrepStep < 3) {
+        if (fb) {
+          fb.className = `feedback-pill warn`;
+          fb.innerHTML = `<i data-lucide="alert-circle" width="20" height="20" aria-hidden="true"></i><span>請先完成上方「任務 2-1」的三個步驟，才能做出紫色高麗菜汁指示劑喔！</span>`;
+          if (window.lucide) window.lucide.createIcons();
+        }
+        playErrorBuzz();
+        return;
+      }
+      const sol = L2_SOLUTIONS.find(function (s) { return s.id === id; });
+      if (!sol) return;
+      const firstTime = !appState.l2Tested[id];
+      appState.l2Tested[id] = true;
+      if (firstTime) appState.xp += 10;
+      if (fb) {
+        fb.className = `feedback-pill success`;
+        fb.innerHTML = `<i data-lucide="palette" width="20" height="20" aria-hidden="true"></i><span>紫色高麗菜汁滴入「${sol.name}」後，溶液變成<strong>${sol.colorDesc}</strong>！</span>`;
+      }
+      playSuccessChime();
+      renderL2();
+      updateHud();
+      saveState();
+    }
+
+    function setNeutChallenge(mode) {
+      appState.l2NeutMode = mode;
+      appState.l2NeutLevel = mode === `acid` ? -4 : 4;
+      playPopSound();
+      renderNeutralization();
+      saveState();
+    }
+
+    function resetNeutBeaker() {
+      appState.l2NeutLevel = appState.l2NeutMode === `acid` ? -4 : 4;
+      playPopSound();
+      renderNeutralization();
+      saveState();
+    }
+
+    function dripNeutral(addType) {
+      if (addType === `base`) {
+        appState.l2NeutLevel = Math.min(6, appState.l2NeutLevel + 1);
+      } else {
+        appState.l2NeutLevel = Math.max(-6, appState.l2NeutLevel - 1);
+      }
+
+      const lv = appState.l2NeutLevel;
+      const fb = document.getElementById(`neut-feedback`);
+      if (lv === 0) {
+        const firstClear = !appState.l2NeutClears[appState.l2NeutMode];
+        appState.l2NeutClears[appState.l2NeutMode] = true;
+        if (firstClear) appState.xp += 25;
+        playSuccessChime();
+        if (fb) {
+          fb.className = `feedback-pill success`;
+          fb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>中和成功！混合液變成<strong>偏紫色（接近中性）</strong>了！酸性和鹼性水溶液交互作用會改變酸鹼性。</span>`;
+        }
+        updateHud();
+      } else {
+        playPopSound();
+        if (fb) {
+          if (lv < 0) {
+            fb.className = `feedback-pill`;
+            fb.innerHTML = `<i data-lucide="beaker" width="20" height="20" aria-hidden="true"></i><span>目前還是偏紅（酸性，平衡值 ${lv}），試著多加一點鹼性的小蘇打水！</span>`;
+          } else {
+            fb.className = `feedback-pill`;
+            fb.innerHTML = `<i data-lucide="beaker" width="20" height="20" aria-hidden="true"></i><span>目前變成偏藍綠（鹼性，平衡值 +${lv}），試著加入酸性的檸檬酸水調回來！</span>`;
+          }
+        }
+      }
+      renderNeutralization();
+      renderL2();
+      saveState();
+    }
+
+    function renderNeutralization() {
+      const mAcid = document.getElementById(`neut-mode-acid`);
+      const mBase = document.getElementById(`neut-mode-base`);
+      if (mAcid) mAcid.className = appState.l2NeutMode === `acid` ? `seg-btn active` : `seg-btn`;
+      if (mBase) mBase.className = appState.l2NeutMode === `base` ? `seg-btn active` : `seg-btn`;
+
+      const lv = appState.l2NeutLevel;
+      const rect = document.getElementById(`neut-liquid-rect`);
+      const phBadge = document.getElementById(`neut-ph-badge`);
+      const balEl = document.getElementById(`neut-balance-readout`);
+
+      if (rect) {
+        if (lv < 0) {
+          rect.setAttribute(`fill`, `var(--cabbage-acid)`);
+        } else if (lv === 0) {
+          rect.setAttribute(`fill`, `var(--cabbage-purple)`);
+        } else {
+          rect.setAttribute(`fill`, `var(--cabbage-base)`);
+        }
+      }
+
+      if (phBadge) {
+        if (lv < 0) {
+          phBadge.textContent = `目前狀態：偏紅色（酸性）`;
+          phBadge.className = `badge`;
+        } else if (lv === 0) {
+          phBadge.textContent = `目前狀態：偏紫色（接近中性）✓`;
+          phBadge.className = `badge positive`;
+        } else {
+          phBadge.textContent = `目前狀態：偏藍綠色（鹼性）`;
+          phBadge.className = `badge grape`;
+        }
+      }
+
+      if (balEl) {
+        const sign = lv > 0 ? `+` : ``;
+        const desc = lv === 0 ? `中性平衡` : (lv < 0 ? `偏酸` : `偏鹼`);
+        balEl.textContent = `酸鹼平衡值：${sign}${lv}（${desc}）`;
+      }
+    }
+
+    /* ============================================================
+       7. LEVEL 3: CONDUCTIVITY & LED CIRCUIT LAB
+       ============================================================ */
+    function getL3Solution(id) {
+      return L3_SOLUTIONS.find(function (s) { return s.id === id; }) || L3_SOLUTIONS[0];
+    }
+
+    function renderL3() {
+      const polOk = document.getElementById(`pol-btn-correct`);
+      const polWrong = document.getElementById(`pol-btn-wrong`);
+      if (polOk) polOk.className = appState.l3PolarityOk ? `seg-btn active` : `seg-btn`;
+      if (polWrong) polWrong.className = !appState.l3PolarityOk ? `seg-btn active` : `seg-btn`;
+
+      const wireApart = document.getElementById(`wire-btn-apart`);
+      const wireTouch = document.getElementById(`wire-btn-touch`);
+      if (wireApart) wireApart.className = !appState.l3WiresTouching ? `seg-btn active` : `seg-btn`;
+      if (wireTouch) wireTouch.className = appState.l3WiresTouching ? `seg-btn active` : `seg-btn`;
+
+      // Update SVG legs & probes
+      const legL = document.getElementById(`svg-led-leg-left`);
+      const legR = document.getElementById(`svg-led-leg-right`);
+      const polLbl = document.getElementById(`svg-led-polarity-label`);
+      if (legL && legR && polLbl) {
+        if (appState.l3PolarityOk) {
+          legL.setAttribute(`y2`, `126`);
+          legR.setAttribute(`y2`, `112`);
+          polLbl.textContent = `LED (長腳接正極 +，正確)`;
+        } else {
+          legL.setAttribute(`y2`, `112`);
+          legR.setAttribute(`y2`, `126`);
+          polLbl.textContent = `LED (長腳接負極 -，接反了！)`;
+        }
+      }
+
+      const probeL = document.getElementById(`svg-probe-left`);
+      const probeR = document.getElementById(`svg-probe-right`);
+      if (probeL && probeR) {
+        if (appState.l3WiresTouching) {
+          probeL.setAttribute(`x2`, `348`);
+          probeR.setAttribute(`x2`, `352`);
+        } else {
+          probeL.setAttribute(`x2`, `270`);
+          probeR.setAttribute(`x2`, `430`);
+        }
+      }
+
+      // Switch arm & LED state
+      const arm = document.getElementById(`svg-switch-arm`);
+      const swTxt = document.getElementById(`svg-switch-text`);
+      const swBtn = document.getElementById(`l3-switch-btn`);
+      if (arm && swTxt && swBtn) {
+        if (appState.l3SwitchOn) {
+          arm.setAttribute(`x2`, `265`);
+          arm.setAttribute(`y2`, `91`);
+          swTxt.textContent = `開關：開（通路）`;
+          swBtn.innerHTML = `<i data-lucide="power" width="18" height="18" aria-hidden="true"></i>關閉電源開關`;
+        } else {
+          arm.setAttribute(`x2`, `258`);
+          arm.setAttribute(`y2`, `68`);
+          swTxt.textContent = `開關：關`;
+          swBtn.innerHTML = `<i data-lucide="zap" width="18" height="18" aria-hidden="true"></i>按下電池盒開關（測試通路）`;
+        }
+      }
+
+      const currentSol = getL3Solution(appState.l3SelectedId);
+      const beakerLbl = document.getElementById(`svg-beaker-label`);
+      if (beakerLbl) beakerLbl.textContent = currentSol.name;
+      const beakerLiq = document.getElementById(`svg-beaker-liquid`);
+      if (beakerLiq) beakerLiq.setAttribute(`fill`, `var(${currentSol.colorToken})`);
+
+      // Does LED light up?
+      // Lights up if switch is ON, polarity is OK, AND (either wires touch [short circuit warning] OR solution conducts)
+      const isLit = appState.l3SwitchOn && appState.l3PolarityOk && (appState.l3WiresTouching || currentSol.conductive);
+      const glow = document.getElementById(`svg-led-glow`);
+      const dome = document.getElementById(`svg-led-dome`);
+      if (glow && dome) {
+        if (isLit) {
+          glow.classList.add(`lit`);
+          dome.setAttribute(`fill`, `var(--led-on)`);
+        } else {
+          glow.classList.remove(`lit`);
+          dome.setAttribute(`fill`, `var(--led-off)`);
+        }
+      }
+
+      // Probe clean badge
+      const cleanBadge = document.getElementById(`l3-probe-clean-badge`);
+      if (cleanBadge) {
+        if (appState.l3ProbeDirty) {
+          cleanBadge.textContent = `銅線待沖洗：請先用純水洗淨擦乾`;
+          cleanBadge.className = `badge warning`;
+        } else {
+          cleanBadge.textContent = `銅線探針：已洗淨擦乾 ✓`;
+          cleanBadge.className = `badge positive`;
+        }
+      }
+
+      // Solution grid
+      const solGrid = document.getElementById(`l3-solution-grid`);
+      if (solGrid) {
+        solGrid.innerHTML = L3_SOLUTIONS.map(function (s) {
+          const active = appState.l3SelectedId === s.id ? `is-active` : ``;
+          const done = appState.l3Tested[s.id] ? `is-done` : ``;
+          return `<button type="button" class="tube-btn ${active} ${done}" onclick="l3SelectSolution('${s.id}')">
+            <svg width="28" height="44" viewBox="0 0 28 44" aria-hidden="true">
+              <rect x="6" y="16" width="16" height="24" rx="5" fill="var(--liquid-clear)" />
+              <path d="M5 6 L5 36 Q5 41 14 41 Q23 41 23 36 L23 6" fill="none" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="3" y1="6" x2="25" y2="6" stroke="var(--glass-stroke)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>${s.name} ${appState.l3Tested[s.id] ? `✓` : ``}</span>
+            <span style="font-size: 0.75rem;">${s.core ? `核心必測` : `進階樣本`}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      // Table
+      const tbody = document.getElementById(`l3-table-body`);
+      if (tbody) {
+        tbody.innerHTML = L3_SOLUTIONS.map(function (s) {
+          const tested = Boolean(appState.l3Tested[s.id]);
+          if (!tested) {
+            return `<tr>
+              <td><strong>${s.name}</strong></td>
+              <td>${s.kind}</td>
+              <td class="muted">待檢測</td>
+              <td><span class="badge neutral">未檢測</span></td>
+            </tr>`;
+          }
+          return `<tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.kind}</td>
+            <td>${s.conductive ? `LED 發亮` : `LED 不會亮`}</td>
+            <td><span class="badge ${s.conductive ? `positive` : `grape`}">${s.conductive ? `會導電` : `不會導電`}</span></td>
+          </tr>`;
+        }).join(``);
+      }
+
+      const coreDone = L3_SOLUTIONS.filter(function (s) { return s.core && appState.l3Tested[s.id]; }).length;
+      const stBadge = document.getElementById(`l3-status-badge`);
+      if (stBadge) {
+        stBadge.textContent = coreDone >= 5 ? `關卡 3 完成 ✓` : `已測 ${coreDone} / 5 核心樣本`;
+        stBadge.className = coreDone >= 5 ? `badge positive` : `badge neutral`;
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setL3Feedback(text, tone) {
+      const el = document.getElementById(`l3-feedback`);
+      if (!el) return;
+      el.className = `feedback-pill ${tone || ``}`;
+      el.innerHTML = `<i data-lucide="zap" width="20" height="20" aria-hidden="true"></i><span>${text}</span>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setCircuitPolarity(ok) {
+      appState.l3PolarityOk = ok;
+      appState.l3SwitchOn = false;
+      playPopSound();
+      if (ok) {
+        setL3Feedback(`太棒了！LED 長腳已接在電池正極電線上，短腳接在負極電線上。`, `success`);
+      } else {
+        setL3Feedback(`注意！LED 長腳接在負極、短腳接正極時，電流無法通過，LED 不會發亮喔！`, `warn`);
+      }
+      renderL3();
+      saveState();
+    }
+
+    function setWireTouching(touching) {
+      appState.l3WiresTouching = touching;
+      appState.l3SwitchOn = false;
+      playPopSound();
+      if (!touching) {
+        setL3Feedback(`兩條裸露銅線分開擺放，這樣才能正確測出水溶液本身會不會導電！`, `success`);
+      } else {
+        setL3Feedback(`注意！兩條銅線互相碰觸會直接形成通路（短路），無法檢測水溶液是否導電喔！`, `warn`);
+      }
+      renderL3();
+      saveState();
+    }
+
+    function l3SelectSolution(id) {
+      if (appState.l3ProbeDirty) {
+        setL3Feedback(`請先點擊「純水沖洗並擦乾銅線」！上一種水溶液的帶電物質若殘留在銅線上，會影響實驗結果喔。`, `warn`);
+        playErrorBuzz();
+        return;
+      }
+      appState.l3SelectedId = id;
+      appState.l3SwitchOn = false;
+      const sol = getL3Solution(id);
+      setL3Feedback(`已將「${sol.name}」放入燒杯，請按下電池盒開關觀察 LED 發亮情形！`, ``);
+      playPopSound();
+      renderL3();
+      saveState();
+    }
+
+    function rinseProbes() {
+      appState.l3ProbeDirty = false;
+      appState.l3SwitchOn = false;
+      setL3Feedback(`已用純水沖洗並擦乾銅線！現在可以切換下一杯水溶液了。`, `success`);
+      playPopSound();
+      renderL3();
+      saveState();
+    }
+
+    function toggleCircuitSwitch() {
+      appState.l3SwitchOn = !appState.l3SwitchOn;
+      if (!appState.l3SwitchOn) {
+        setL3Feedback(`已關閉電源開關，保護 LED 不過熱燒壞！`, ``);
+        playPopSound();
+        renderL3();
+        saveState();
+        return;
+      }
+
+      if (!appState.l3PolarityOk) {
+        setL3Feedback(`開關已打開，但因為 LED 長短腳接反了，所以 LED 不會亮！請把長腳接回正極。`, `error`);
+        playErrorBuzz();
+        renderL3();
+        saveState();
+        return;
+      }
+
+      if (appState.l3WiresTouching) {
+        setL3Feedback(`警告！兩條銅線直接碰在一起造成電流直接通過而發亮，這不是水溶液導電喔！請將兩線分開再測。`, `warn`);
+        playErrorBuzz();
+        renderL3();
+        saveState();
+        return;
+      }
+
+      const sol = getL3Solution(appState.l3SelectedId);
+      const firstTime = !appState.l3Tested[sol.id];
+      appState.l3Tested[sol.id] = true;
+      appState.l3ProbeDirty = true;
+      if (firstTime) appState.xp += 18;
+
+      if (sol.conductive) {
+        setL3Feedback(`實驗結果：「${sol.name}」會導電，LED 發亮了！觀察後請關閉開關並用純水沖洗擦乾銅線。`, `success`);
+        playSuccessChime();
+      } else {
+        setL3Feedback(`實驗結果：「${sol.name}」不會導電，LED 沒有發亮！測完請關閉開關並用純水沖洗擦乾銅線。`, `success`);
+        playPopSound();
+      }
+      renderL3();
+      updateHud();
+      saveState();
+    }
+
+    /* ============================================================
+       8. FINAL QUIZ & REPORT EXPORT
+       ============================================================ */
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (item, idx) {
+        const chosen = appState.quizAnswers[idx];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === item.answer;
+
+        const optionsHtml = item.options.map(function (opt, oIdx) {
+          let cls = `quiz-option`;
+          if (answered) {
+            if (oIdx === item.answer) cls += ` correct`;
+            else if (oIdx === chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${idx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        const expHtml = answered
+          ? `<div class="feedback-pill ${isCorrect ? `success` : `error`}">
+              <i data-lucide="${isCorrect ? `check-circle-2` : `alert-circle`}" width="20" height="20" aria-hidden="true"></i>
+              <span>${isCorrect ? `答對了！` : `再思考一下喔：`} ${item.explain}</span>
+            </div>`
+          : ``;
+
+        return `<div class="card shadow-grape" style="display: grid; gap: var(--space-sm);">
+          <div style="font-weight: 800; font-size: 1.05rem;">${item.q}</div>
+          <div style="display: grid; gap: var(--space-xs);">${optionsHtml}</div>
+          ${expHtml}
+        </div>`;
+      }).join(``);
+
+      const scoreBadge = document.getElementById(`quiz-score-badge`);
+      const correctCount = getQuizCorrectCount();
+      if (scoreBadge) {
+        scoreBadge.textContent = correctCount === QUIZ_QUESTIONS.length
+          ? `全部答對 5 / 5 ✓`
+          : `已答對 ${correctCount} / ${QUIZ_QUESTIONS.length}`;
+        scoreBadge.className = correctCount === QUIZ_QUESTIONS.length ? `badge positive` : `badge grape`;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      const prevCorrect = appState.quizAnswers[qIdx] === QUIZ_QUESTIONS[qIdx].answer;
+      appState.quizAnswers[qIdx] = optIdx;
+      const nowCorrect = optIdx === QUIZ_QUESTIONS[qIdx].answer;
+
+      if (nowCorrect && !prevCorrect) {
+        appState.xp += 20;
+        playSuccessChime();
+      } else if (!nowCorrect) {
+        playErrorBuzz();
+      } else {
+        playPopSound();
+      }
+      renderQuiz();
+      updateHud();
+      saveState();
+    }
+
+    function exportLabReport() {
+      const lines = [
+        `國小五年級自然科「單元3 水溶液」實驗紀錄表`,
+        `==================================================`,
+        `實驗積分：${appState.xp} XP`,
+        `小博士測驗答對題數：${getQuizCorrectCount()} / ${QUIZ_QUESTIONS.length}`,
+        ``,
+        `[關卡 1：石蕊試紙酸鹼性檢測]`,
+        ...L1_SOLUTIONS.map(function (s) {
+          const t = s.type === `acid` ? `酸性` : (s.type === `base` ? `鹼性` : `中性`);
+          return `- ${s.name}：${appState.l1Completed[s.id] ? `已完成（${t}｜紅試紙${s.redChange}、藍試紙${s.blueChange}）` : `尚未完成`}`;
+        }),
+        ``,
+        `[關卡 2：紫色高麗菜汁指示劑與酸鹼中和]`,
+        `- 指示劑製作進度：${appState.l2PrepStep} / 3`,
+        ...L2_SOLUTIONS.map(function (s) {
+          return `- ${s.name}：${appState.l2Tested[s.id] ? `呈現${s.colorDesc}` : `尚未測試`}`;
+        }),
+        `- 酸鹼中和挑戰 A（偏酸調回中性）：${appState.l2NeutClears.acid ? `已完成` : `未完成`}`,
+        `- 酸鹼中和挑戰 B（偏鹼調回中性）：${appState.l2NeutClears.base ? `已完成` : `未完成`}`,
+        ``,
+        `[關卡 3：LED 水溶液導電性檢測]`,
+        ...L3_SOLUTIONS.map(function (s) {
+          return `- ${s.name}（${s.kind}）：${appState.l3Tested[s.id] ? s.note : `尚未測試`}`;
+        })
+      ];
+
+      const content = lines.join(`\n`);
+      const fb = document.getElementById(`export-feedback`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `grade5_water_solutions_report.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `grade5_water_solutions_report.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      if (fb) {
+        fb.style.display = `flex`;
+        fb.className = `feedback-pill success`;
+        fb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>已匯出實驗紀錄表（grade5_water_solutions_report.txt）！</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      playSuccessChime();
+    }
+
+    /* ============================================================
+       9. PURE-JS ISO/IEC 18004 QR CODE GENERATOR (Byte Mode, ECC M)
+       ============================================================ */
+    const QR_GF_EXP = new Array(512);
+    const QR_GF_LOG = new Array(256);
+    (function initGalois() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+      }
+    })();
+
+    function qrGfMul(a, b) {
+      if (a === 0 || b === 0) return 0;
+      return QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+
+    function qrPolyMul(p, q) {
+      const res = new Array(p.length + q.length - 1).fill(0);
+      for (let i = 0; i < p.length; i++) {
+        for (let j = 0; j < q.length; j++) {
+          res[i + j] ^= qrGfMul(p[i], q[j]);
+        }
+      }
+      return res;
+    }
+
+    function qrGeneratorPoly(ecLen) {
+      let g = [1];
+      for (let i = 0; i < ecLen; i++) {
+        g = qrPolyMul(g, [1, QR_GF_EXP[i]]);
+      }
+      return g;
+    }
+
+    function qrComputeEc(data, ecLen) {
+      const gen = qrGeneratorPoly(ecLen);
+      const buf = data.slice().concat(new Array(ecLen).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = buf[i];
+        if (coef !== 0) {
+          for (let j = 0; j < gen.length; j++) {
+            buf[i + j] ^= qrGfMul(gen[j], coef);
+          }
+        }
+      }
+      return buf.slice(data.length);
+    }
+
+    // Level M specs for Versions 1..10: [dataCodewords, ecPerBlock, g1Count, g1Data, g2Count, g2Data, remBits, alignCoords]
+    const QR_SPECS_M = [
+      null,
+      [16, 10, 1, 16, 0, 0, 0, []],
+      [28, 16, 1, 28, 0, 0, 7, [6, 18]],
+      [44, 26, 1, 44, 0, 0, 7, [6, 22]],
+      [64, 18, 2, 32, 0, 0, 7, [6, 26]],
+      [86, 24, 2, 43, 0, 0, 7, [6, 30]],
+      [108, 16, 4, 27, 0, 0, 7, [6, 34]],
+      [124, 18, 4, 31, 0, 0, 0, [6, 22, 38]],
+      [154, 22, 2, 38, 2, 39, 0, [6, 24, 42]],
+      [182, 22, 3, 36, 2, 37, 0, [6, 26, 46]],
+      [216, 26, 4, 43, 1, 44, 0, [6, 28, 50]]
+    ];
+
+    function encodeUtf8Bytes(str) {
+      if (window.TextEncoder) {
+        return Array.from(new TextEncoder().encode(str));
+      }
+      const out = [];
+      for (let i = 0; i < str.length; i++) {
+        out.push(str.charCodeAt(i) & 0xff);
+      }
+      return out;
+    }
+
+    function generateQrMatrix(text) {
+      const bytes = encodeUtf8Bytes(text || `https://example.com`);
+      let ver = 1;
+      for (let v = 1; v <= 10; v++) {
+        const ccBits = v < 10 ? 8 : 16;
+        const capBytes = Math.floor((QR_SPECS_M[v][0] * 8 - 4 - ccBits) / 8);
+        if (bytes.length <= capBytes) {
+          ver = v;
+          break;
+        }
+        if (v === 10) ver = 10;
+      }
+
+      const spec = QR_SPECS_M[ver];
+      const totalDataCw = spec[0];
+      const ecPerBlock = spec[1];
+      const g1Count = spec[2];
+      const g1Data = spec[3];
+      const g2Count = spec[4];
+      const g2Data = spec[5];
+      const align = spec[7];
+
+      // Truncate safely if ultra-long URL
+      const ccBits = ver < 10 ? 8 : 16;
+      const maxBytes = Math.floor((totalDataCw * 8 - 4 - ccBits) / 8);
+      const payload = bytes.slice(0, maxBytes);
+
+      const bits = [];
+      function pushBits(val, len) {
+        for (let i = len - 1; i >= 0; i--) {
+          bits.push((val >> i) & 1);
+        }
+      }
+      pushBits(0b0100, 4); // Byte mode
+      pushBits(payload.length, ccBits);
+      for (let i = 0; i < payload.length; i++) pushBits(payload[i], 8);
+      // Terminator
+      const maxBits = totalDataCw * 8;
+      const term = Math.min(4, maxBits - bits.length);
+      for (let i = 0; i < term; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+
+      const dataCw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        dataCw.push(b);
+      }
+      let padIdx = 0;
+      while (dataCw.length < totalDataCw) {
+        dataCw.push(padIdx % 2 === 0 ? 0xec : 0x11);
+        padIdx++;
+      }
+
+      // Split into blocks & compute EC
+      const dataBlocks = [];
+      const ecBlocks = [];
+      let pos = 0;
+      for (let b = 0; b < g1Count; b++) {
+        const blk = dataCw.slice(pos, pos + g1Data);
+        pos += g1Data;
+        dataBlocks.push(blk);
+        ecBlocks.push(qrComputeEc(blk, ecPerBlock));
+      }
+      for (let b = 0; b < g2Count; b++) {
+        const blk = dataCw.slice(pos, pos + g2Data);
+        pos += g2Data;
+        dataBlocks.push(blk);
+        ecBlocks.push(qrComputeEc(blk, ecPerBlock));
+      }
+
+      // Interleave
+      const finalCw = [];
+      const maxDataLen = Math.max(g1Data, g2Data);
+      for (let i = 0; i < maxDataLen; i++) {
+        for (let b = 0; b < dataBlocks.length; b++) {
+          if (i < dataBlocks[b].length) finalCw.push(dataBlocks[b][i]);
+        }
+      }
+      for (let i = 0; i < ecPerBlock; i++) {
+        for (let b = 0; b < ecBlocks.length; b++) {
+          finalCw.push(ecBlocks[b][i]);
+        }
+      }
+
+      const size = ver * 4 + 17;
+      const mat = Array.from({ length: size }, function () { return new Array(size).fill(null); });
+      const isFunc = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+      function setFunc(r, c, val) {
+        if (r >= 0 && r < size && c >= 0 && c < size) {
+          mat[r][c] = val;
+          isFunc[r][c] = true;
+        }
+      }
+
+      function drawFinder(top, left) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = top + r;
+            const cc = left + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
+              (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+            setFunc(rr, cc, on ? 1 : 0);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Alignment patterns
+      for (let i = 0; i < align.length; i++) {
+        for (let j = 0; j < align.length; j++) {
+          const ar = align[i];
+          const ac = align[j];
+          if (isFunc[ar][ac]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const on = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
+              setFunc(ar + dr, ac + dc, on ? 1 : 0);
+            }
+          }
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0 ? 1 : 0);
+        if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0 ? 1 : 0);
+      }
+
+      // Dark module + reserve format info
+      setFunc(4 * ver + 9, 8, 1);
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) setFunc(8, i, 0);
+        if (!isFunc[i][8]) setFunc(i, 8, 0);
+      }
+      for (let i = 0; i < 8; i++) {
+        if (!isFunc[8][size - 1 - i]) setFunc(8, size - 1 - i, 0);
+        if (!isFunc[size - 1 - i][8]) setFunc(size - 1 - i, 8, 0);
+      }
+
+      // Version info (V7+)
+      if (ver >= 7) {
+        let rem = ver << 12;
+        for (let i = 17; i >= 12; i--) {
+          if ((rem >> i) & 1) rem ^= (0x1f25 << (i - 12));
+        }
+        const vBits = (ver << 12) | rem;
+        for (let i = 0; i < 18; i++) {
+          const bit = (vBits >> i) & 1;
+          const a = size - 11 + (i % 3);
+          const b = Math.floor(i / 3);
+          setFunc(a, b, bit);
+          setFunc(b, a, bit);
+        }
+      }
+
+      // Place data bits in zig-zag
+      const streamBits = [];
+      for (let i = 0; i < finalCw.length; i++) {
+        for (let b = 7; b >= 0; b--) streamBits.push((finalCw[i] >> b) & 1);
+      }
+      let bitPtr = 0;
+      let up = true;
+      for (let right = size - 1; right >= 1; right -= 2) {
+        if (right === 6) right = 5;
+        for (let step = 0; step < size; step++) {
+          const r = up ? (size - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = right - dx;
+            if (!isFunc[r][c]) {
+              const bit = bitPtr < streamBits.length ? streamBits[bitPtr++] : 0;
+              mat[r][c] = bit;
+            }
+          }
+        }
+        up = !up;
+      }
+
+      // Evaluate mask patterns 0..7
+      function maskFn(m, r, c) {
+        switch (m) {
+          case 0: return (r + c) % 2 === 0;
+          case 1: return r % 2 === 0;
+          case 2: return c % 3 === 0;
+          case 3: return (r + c) % 3 === 0;
+          case 4: return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0;
+          case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+          case 6: return (((r * c) % 2) + ((r * c) % 3)) % 2 === 0;
+          case 7: return (((r + c) % 2) + ((r * c) % 3)) % 2 === 0;
+          default: return false;
+        }
+      }
+
+      function computeFormatBits(mask) {
+        // Level M = 00
+        const data = (0b00 << 3) | mask;
+        let rem = data << 10;
+        for (let i = 14; i >= 10; i--) {
+          if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
+        }
+        return ((data << 10) | rem) ^ 0x5412;
+      }
+
+      function applyFormat(grid, fmt) {
+        for (let i = 0; i <= 5; i++) grid[8][i] = (fmt >> (14 - i)) & 1;
+        grid[8][7] = (fmt >> 8) & 1;
+        grid[8][8] = (fmt >> 7) & 1;
+        grid[7][8] = (fmt >> 6) & 1;
+        for (let i = 0; i <= 5; i++) grid[5 - i][8] = (fmt >> (5 - i)) & 1;
+
+        for (let i = 0; i <= 6; i++) grid[size - 1 - i][8] = (fmt >> (14 - i)) & 1;
+        for (let i = 0; i <= 7; i++) grid[8][size - 8 + i] = (fmt >> (7 - i)) & 1;
+      }
+
+      let bestMask = 0;
+      let bestScore = Infinity;
+      let bestGrid = null;
+
+      for (let m = 0; m < 8; m++) {
+        const g = mat.map(function (row, r) {
+          return row.map(function (val, c) {
+            return isFunc[r][c] ? val : (val ^ (maskFn(m, r, c) ? 1 : 0));
+          });
+        });
+        applyFormat(g, computeFormatBits(m));
+
+        // Penalty score (Rule 1 + Rule 2 + Rule 4)
+        let penalty = 0;
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) {
+          let runR = 1;
+          let runC = 1;
+          for (let c = 0; c < size; c++) {
+            if (g[r][c]) darkCount++;
+            if (c > 0) {
+              if (g[r][c] === g[r][c - 1]) runR++;
+              else { if (runR >= 5) penalty += runR - 2; runR = 1; }
+              if (g[c][r] === g[c - 1][r]) runC++;
+              else { if (runC >= 5) penalty += runC - 2; runC = 1; }
+            }
+            if (r < size - 1 && c < size - 1) {
+              const v = g[r][c];
+              if (v === g[r][c + 1] && v === g[r + 1][c] && v === g[r + 1][c + 1]) penalty += 3;
+            }
+          }
+          if (runR >= 5) penalty += runR - 2;
+          if (runC >= 5) penalty += runC - 2;
+        }
+        const pctDark = (darkCount * 100) / (size * size);
+        penalty += Math.floor(Math.abs(pctDark - 50) / 5) * 10;
+
+        if (penalty < bestScore) {
+          bestScore = penalty;
+          bestMask = m;
+          bestGrid = g;
+        }
+      }
+
+      return { version: ver, size: size, matrix: bestGrid };
+    }
+
+    let currentQrData = null;
+
+    function renderQrCode(urlStr) {
+      const box = document.getElementById(`qr-svg-container`);
+      if (!box) return;
+      const qr = generateQrMatrix(urlStr);
+      currentQrData = qr;
+      const quiet = 4;
+      const total = qr.size + quiet * 2;
+      let rects = ``;
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) {
+            rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="var(--qr-dark)"/>`;
+          }
+        }
+      }
+      box.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="200" height="200" shape-rendering="crispEdges">
+        <rect width="${total}" height="${total}" fill="var(--qr-light)"/>
+        ${rects}
+      </svg>`;
+
+      const vb = document.getElementById(`qr-version-badge`);
+      if (vb) vb.textContent = `QR 版本 V${qr.version}（${qr.size}×${qr.size}）`;
+    }
+
+    function updateQrFromInput(val) {
+      appState.qrUrl = val.trim() || getDefaultShareUrl();
+      renderQrCode(appState.qrUrl);
+      saveState();
+    }
+
+    function copyShareUrl() {
+      const input = document.getElementById(`qr-url-input`);
+      const url = input ? input.value : appState.qrUrl;
+      const fb = document.getElementById(`qr-feedback`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          if (fb) {
+            fb.className = `feedback-pill success`;
+            fb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>已複製分享網址到剪貼簿！</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+          playSuccessChime();
+        }).catch(function () {
+          if (input) input.select();
+        });
+      } else if (input) {
+        input.select();
+      }
+    }
+
+    function downloadQrPng() {
+      if (!currentQrData) renderQrCode(appState.qrUrl);
+      const qr = currentQrData;
+      if (!qr) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const darkCol = styles.getPropertyValue(`--qr-dark`).trim() || `#2e1a28`;
+      const bgCol = styles.getPropertyValue(`--qr-light`).trim() || `#ffffff`;
+      const accentCol = styles.getPropertyValue(`--primary`).trim() || `#c2207f`;
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = 480;
+      canvas.height = 560;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return;
+
+      ctx.fillStyle = bgCol;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = accentCol;
+      ctx.font = `bold 24px sans-serif`;
+      ctx.textAlign = `center`;
+      ctx.fillText(`水溶液探險實驗室`, 240, 48);
+
+      ctx.fillStyle = darkCol;
+      ctx.font = `16px sans-serif`;
+      ctx.fillText(`國小五年級自然科・掃描開啟互動實驗`, 240, 78);
+
+      const quiet = 4;
+      const total = qr.size + quiet * 2;
+      const drawSize = 360;
+      const cell = drawSize / total;
+      const offsetX = (canvas.width - drawSize) / 2;
+      const offsetY = 105;
+
+      ctx.fillStyle = darkCol;
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.matrix[r][c]) {
+            ctx.fillRect(
+              Math.floor(offsetX + (c + quiet) * cell),
+              Math.floor(offsetY + (r + quiet) * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+
+      ctx.fillStyle = darkCol;
+      ctx.font = `13px monospace`;
+      const shortUrl = appState.qrUrl.length > 48 ? appState.qrUrl.slice(0, 45) + `...` : appState.qrUrl;
+      ctx.fillText(shortUrl, 240, 510);
+
+      const dataUrl = typeof canvas.toDataURL === `function` ? canvas.toDataURL(`image/png`) : ``;
+      if (dataUrl && typeof dataUrl === `string` && dataUrl.indexOf(`,`) !== -1) {
+        const b64 = dataUrl.split(`,`)[1];
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function` && b64) {
+          window.notebookAppApi.triggerFileDownload({
+            content: b64,
+            contentType: `image/png`,
+            encoding: `base64`,
+            filename: `water_lab_qrcode.png`
+          });
+        } else {
+          const a = document.createElement(`a`);
+          a.href = dataUrl;
+          a.download = `water_lab_qrcode.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+      }
+
+      const fb = document.getElementById(`qr-feedback`);
+      if (fb) {
+        fb.className = `feedback-pill success`;
+        fb.innerHTML = `<i data-lucide="check-circle-2" width="20" height="20" aria-hidden="true"></i><span>已下載專屬 QR Code 圖卡（water_lab_qrcode.png）！</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      playSuccessChime();
+    }
+
+    /* ============================================================
+       10. INITIALIZATION
+       ============================================================ */
+    function renderAll() {
+      updateSoundButton();
+      renderL1();
+      renderL2();
+      renderL3();
+      renderQuiz();
+      updateHud();
+
+      const qrInput = document.getElementById(`qr-url-input`);
+      if (qrInput) qrInput.value = appState.qrUrl;
+      renderQrCode(appState.qrUrl);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function initApp() {
+      await loadState();
+      renderAll();
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Standalone mode
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
